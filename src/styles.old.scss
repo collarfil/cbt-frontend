@@ -1,0 +1,52 @@
+@use '@angular/material' as mat;
+
+// Define a dark theme using Material's new API
+$dark-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: mat.$indigo-palette,
+    secondary: mat.$pink-palette,
+  ),
+  typography: mat.define-typography-config(),
+));
+
+// Apply the theme globally
+:root {
+  @include mat.all-component-themes($dark-theme);
+}
+
+// Global body styles
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.mat-table {
+  background: #1e1e2f;
+  color: #e0e0e0;
+}
+
+.mat-header-cell {
+  background: #2a2a40;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.mat-cell {
+  border-bottom: 1px solid #333;
+}
+
+.mat-dialog-container {
+  background: #1e1e2f;
+  color: #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+}

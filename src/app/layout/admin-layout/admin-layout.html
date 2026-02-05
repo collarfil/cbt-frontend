@@ -1,0 +1,71 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo">A</span>
+      <span class="title">CBT Admin</span>
+    </div>
+
+    <nav>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-item">
+        <mat-icon>dashboard</mat-icon> <span>Dashboard</span>
+      </a>
+
+      <div class="menu-group">
+        <div class="menu-header" (click)="toggleMenu('exams')">
+          <div class="d-flex align-items-center gap-2">
+            <mat-icon>assignment</mat-icon> <span>Exams</span>
+          </div>
+          <mat-icon class="arrow" [class.rotated]="menus['exams']">expand_more</mat-icon>
+        </div>
+        <div class="sub-menu" [class.show]="menus['exams']">
+          <a routerLink="/exams" routerLinkActive="active">Exam List</a>
+          <a routerLink="/exam-types" routerLinkActive="active">Exam Types</a>
+          <a routerLink="/exam-sessions" routerLinkActive="active">Sessions</a>
+          <a routerLink="/exam-results" routerLinkActive="active">Results</a>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <div class="menu-header" (click)="toggleMenu('academic')">
+          <div class="d-flex align-items-center gap-2">
+            <mat-icon>school</mat-icon> <span>Academic</span>
+          </div>
+          <mat-icon class="arrow" [class.rotated]="menus['academic']">expand_more</mat-icon>
+        </div>
+        <div class="sub-menu" [class.show]="menus['academic']">
+          <a routerLink="/subjects" routerLinkActive="active">Subjects</a>
+          <a routerLink="/questions" routerLinkActive="active">Questions</a>
+          <a routerLink="/options" routerLinkActive="active">Options</a>
+          <a routerLink="/responses" routerLinkActive="active">Responses</a>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <div class="menu-header" (click)="toggleMenu('messaging')">
+          <div class="d-flex align-items-center gap-2">
+            <mat-icon>chat</mat-icon> <span>Messaging</span>
+          </div>
+          <mat-icon class="arrow" [class.rotated]="menus['messaging']">expand_more</mat-icon>
+        </div>
+        <div class="sub-menu" [class.show]="menus['messaging']">
+          <a routerLink="/messages" routerLinkActive="active">Messages</a>
+          <a routerLink="/notifications" routerLinkActive="active">Notifications</a>
+        </div>
+      </div>
+
+      <a routerLink="/grades" routerLinkActive="active" class="nav-item">
+        <mat-icon>grade</mat-icon> <span>Class</span>
+      </a>
+      <a routerLink="/proctolog" routerLinkActive="active" class="nav-item">
+        <mat-icon>security</mat-icon> <span>Proctor Log</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <app-admin-topbar></app-admin-topbar>
+    <div class="router-container">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

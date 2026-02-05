@@ -1,0 +1,59 @@
+<div class="page p-4">
+  <mat-card class="shadow">
+    <div class="d-flex justify-content-between align-items-center p-4">
+      <h2 class="m-0 fw-bold text-white">Class</h2>
+
+      <div class="d-flex gap-3 align-items-center">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" style="width: 280px;">
+          <mat-label>Search Class</mat-label>
+          <input matInput [(ngModel)]="searchTerm" (keyup)="applyFilter()" placeholder="e.g. WAEC">
+        </mat-form-field>
+
+        <button mat-flat-button color="primary" (click)="openDialog()">
+          + Add New Class
+        </button>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table mat-table [dataSource]="dataSource" matSort class="w-100 bg-transparent">
+        
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+          <td mat-cell *matCellDef="let et"> {{ et.id }} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Name </th>
+          <td mat-cell *matCellDef="let et"> {{ et.name }} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+  <th mat-header-cell *matHeaderCellDef class="text-center"> Actions </th>
+  <td mat-cell *matCellDef="let et" class="text-center">
+    <div class="d-flex justify-content-center gap-2">
+      <button mat-mini-fab color="accent" 
+              class="edit-action-btn" 
+              (click)="openDialog(et)" 
+              matTooltip="Edit Record">
+        <mat-icon>edit</mat-icon>
+      </button>
+
+      <button mat-mini-fab color="warn" 
+              class="delete-action-btn" 
+              (click)="deleteGrade(et.id)"
+              matTooltip="Delete Record">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  </td>
+</ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="element-row"></tr>
+      </table>
+    </div>
+
+    <mat-paginator [pageSizeOptions]="[5, 10, 20]" class="bg-transparent"></mat-paginator>
+  </mat-card>
+</div>

@@ -1,0 +1,30 @@
+<h2 mat-dialog-title class="dialog-title text-white">
+  <mat-icon class="me-2">book</mat-icon>
+  <span>{{ data ? 'Edit Subject' : 'Add New Subject' }}</span> 
+</h2>
+
+<mat-dialog-content>
+  <div class="container-fluid pt-3">
+    <mat-form-field appearance="outline" class="w-100 mb-3">
+      <mat-label>Subject Name</mat-label>
+      <input matInput [(ngModel)]="form.name" placeholder="e.g., Mathematics">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100 mb-3">
+      <mat-label>Select Class</mat-label>
+      <mat-select [(ngModel)]="form.gradeId">
+        <mat-option *ngFor="let g of grades" [value]="g.id">
+          {{ g.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="pe-4 pb-3">
+  <button mat-button (click)="close()" class="text-white-50">Cancel</button>
+  <button mat-flat-button color="primary" (click)="save()" 
+          [disabled]="!form.name || !form.gradeId">
+    {{ data ? 'Update' : 'Save' }} Subject
+  </button>
+</mat-dialog-actions>

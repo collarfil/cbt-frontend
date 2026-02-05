@@ -1,0 +1,41 @@
+.dashboard {
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  padding: 1.5rem;
+  border-radius: 14px;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.card p {
+  font-size: 2rem;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.gradient-1 {
+  background: linear-gradient(135deg, #6366f1, #4338ca);
+}
+
+.gradient-2 {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+}
+
+.gradient-3 {
+  background: linear-gradient(135deg, #f59e0b, #b45309);
+}
+
+.gradient-4 {
+  background: linear-gradient(135deg, #ef4444, #991b1b);
+}

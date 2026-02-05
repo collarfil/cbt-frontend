@@ -1,0 +1,59 @@
+:host {
+  display: block;
+}
+
+.page {
+  padding: 20px;
+}
+
+mat-card {
+  background-color: #0f172a !important; /* deep dark */
+  color: #ffffff !important;
+}
+
+mat-card-title {
+  color: #ffffff;
+}
+
+table {
+  width: 100%;
+}
+
+.mat-header-cell {
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+.mat-cell {
+  color: #e5e7eb !important;
+}
+
+mat-form-field {
+  background: transparent;
+}
+
+.mat-mdc-input-element {
+  color: #ffffff;
+}
+
+.mat-mdc-floating-label {
+  color: #9ca3af;
+}
+
+mat-paginator {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+/* ACTION BUTTONS */
+button.mat-button {
+  color: #ffffff;
+}
+
+button.mat-button[color="warn"] {
+  color: #ef4444; /* red */
+}
+
+button.mat-button[color="primary"] {
+  color: #22c55e; /* green */
+}

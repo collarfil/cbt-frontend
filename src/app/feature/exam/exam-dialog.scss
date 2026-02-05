@@ -1,0 +1,62 @@
+.dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #6366f1; // Indigo to match your logo
+  font-weight: 600;
+}
+
+.dialog-form-container {
+  padding-top: 10px;
+}
+
+// Ensure the datetime input looks clean
+input[type="datetime-local"] {
+  color: inherit;
+}
+/* Target the Dialog Title */
+.dialog-title {
+  color: #ffffff !important;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+/* Force Labels to be light grey/white */
+::ng-deep {
+  .mat-mdc-form-field-label {
+    color: rgba(255, 255, 255, 0.7) !important;
+  }
+
+  /* Force Input Text to be White */
+  .mat-mdc-input-element {
+    color: #ffffff !important;
+    caret-color: #6366f1 !important;
+  }
+
+  /* Target the floating label when focused */
+  .mdc-floating-label--float-above {
+    color: #818cf8 !important; /* Indigo accent */
+  }
+
+  /* Target the outline border color */
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+  }
+
+  /* Change border color on focus */
+  .mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+  .mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+  .mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+    border-color: #6366f1 !important;
+  }
+  
+  /* Select trigger text color */
+  .mat-mdc-select-value-text {
+    color: #ffffff !important;
+  }
+}

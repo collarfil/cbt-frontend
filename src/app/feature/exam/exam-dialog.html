@@ -1,0 +1,49 @@
+<h2 mat-dialog-title class="dialog-title">
+  <mat-icon>edit_calendar</mat-icon>
+  <span>{{ data.exam ? 'Edit Exam' : 'Add New Exam' }}</span> 
+</h2>
+
+<mat-dialog-content class="mat-typography">
+  <div class="dialog-form-container">
+    <mat-form-field appearance="outline" class="w-100 mb-2">
+      <mat-label>Exam Title</mat-label>
+      <input matInput [(ngModel)]="form.title" placeholder="e.g., First Term Mock">
+    </mat-form-field>
+
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Exam Type</mat-label>
+          <mat-select [(ngModel)]="form.examTypeId">
+            <mat-option *ngFor="let type of data.examTypes" [value]="type.id">
+              {{type.name}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Subject</mat-label>
+          <mat-select [(ngModel)]="form.subjectId">
+            <mat-option *ngFor="let sub of data.subjects" [value]="sub.id">
+              {{sub.name}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Start Time</mat-label>
+      <input matInput type="datetime-local" [(ngModel)]="form.startTime">
+    </mat-form-field>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancel</button>
+  <button mat-flat-button color="primary" (click)="save()" [disabled]="!form.title">
+    {{ data.exam ? 'Update' : 'Add' }} Exam
+  </button>
+</mat-dialog-actions>

@@ -1,1 +1,162 @@
-/* You can add global styles to this file, and also import other style files */
+/* 1. Import a pre-built Material Dark Theme (No Sass functions) */
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+/* 2. Global Reset */
+html, body { 
+  height: 100%; 
+  margin: 0; 
+  background-color: #0f172a; /* Deep Navy Background */
+  color: #ffffff;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* 3. Force the Card to look professional */
+mat-card {
+  background-color: #1e293b !important; /* Lighter slate blue */
+  color: white !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* 4. Fix Table Headers (The 'wack' part) */
+.mat-mdc-header-cell {
+  background-color: #1e293b !important;
+  color: #818cf8 !important; /* Indigo color */
+  font-weight: bold !important;
+}
+
+.mat-mdc-cell {
+  color: #e2e8f0 !important;
+}
+
+/* 5. Fix Form Fields (The invisible borders) */
+.mat-mdc-form-field {
+  --mdc-outlined-text-field-outline-color: rgba(255, 255, 255, 0.3);
+  --mdc-outlined-text-field-focus-outline-color: #818cf8;
+}
+/* Ensure the Dialog container is dark */
+.cdk-overlay-dark-backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  background-color: #1e293b !important; /* Slate Blue */
+  border-radius: 16px !important;
+  color: white !important;
+}
+
+/* Style the Inputs to look modern (Indigo/Violet) */
+.mat-mdc-form-field {
+  --mdc-outlined-text-field-container-shape: 8px;
+  --mdc-outlined-text-field-outline-color: rgba(255, 255, 255, 0.2);
+  --mdc-outlined-text-field-focus-outline-color: #818cf8;
+  --mat-mdc-form-field-floating-label-style: #94a3b8;
+}
+
+/* Fix the Table - No more white headers */
+.mat-mdc-table {
+  background: transparent !important;
+}
+
+.mat-mdc-header-cell {
+  background-color: #334155 !important; /* Distinct header row */
+  color: #818cf8 !important; 
+  font-weight: bold !important;
+  border-bottom: 2px solid #475569 !important;
+}
+/* Card and Page depth */
+.page {
+  min-height: 100vh;
+  background-color: #0f172a;
+}
+
+mat-card {
+  background-color: #1e293b !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px !important;
+}
+
+/* Table Header Polish */
+.mat-mdc-header-row {
+  background-color: #334155 !important;
+}
+
+.mat-mdc-header-cell {
+  color: #818cf8 !important; /* Nice Indigo color */
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+/* Form Field Consistency */
+.mat-mdc-form-field {
+  --mdc-outlined-text-field-outline-color: rgba(255, 255, 255, 0.3);
+  --mdc-outlined-text-field-focus-outline-color: #818cf8;
+}
+/* Custom Dialog Styling to match your dark theme */
+.dark-dialog .mat-mdc-dialog-container .mdc-dialog__surface {
+  background-color: #1e293b !important; /* Slate Blue */
+  color: white !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Make table headers stand out professionally */
+.mat-mdc-header-cell {
+  background-color: #0f172a !important; /* Darker header */
+  color: #818cf8 !important; /* Indigo text */
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+/* Hover effects for rows */
+.mat-mdc-row:hover {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  cursor: pointer;
+}
+
+/* Style the Search bar inside the card */
+.mat-mdc-form-field.mat-form-field-appearance-outline {
+  --mdc-outlined-text-field-outline-color: rgba(255, 255, 255, 0.2);
+  --mdc-outlined-text-field-focus-outline-color: #818cf8;
+}
+/* Make the dialog look like a floating dark card */
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  background-color: #1e293b !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Fix the table headers to look modern */
+.mat-mdc-header-cell {
+  background-color: #0f172a !important;
+  color: #a5b4fc !important; /* Soft Indigo */
+  font-weight: 600 !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+/* Style the Search input to be subtle */
+.mat-mdc-form-field-appearance-outline .mdc-notched-outline {
+  color: rgba(255, 255, 255, 0.2) !important;
+}
+.mat-mdc-select-value-text, 
+.mat-mdc-input-element, 
+.mat-mdc-floating-label {
+  color: white !important;
+}
+/* Fix for the dropdown panel background */
+.mat-mdc-select-panel {
+  background-color: #1e293b !important;
+}
+
+.mat-mdc-option {
+  color: white !important;
+}
+
+/* Highlighting the selected option */
+.mat-mdc-option:hover, .mat-mdc-option.mat-mdc-selected {
+  background-color: rgba(129, 138, 248, 0.2) !important;
+}

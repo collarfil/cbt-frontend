@@ -1,0 +1,38 @@
+<div class="page p-4">
+  <mat-card class="shadow">
+    <div class="d-flex justify-content-between align-items-center p-4">
+      <h2 class="m-0 fw-bold">Active Exams</h2>
+      <button mat-flat-button color="primary" (click)="openExamDialog()">
+        <mat-icon>add</mat-icon> Schedule Exam
+      </button>
+    </div>
+
+    <table mat-table [dataSource]="dataSource" class="w-100">
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef> Exam Title </th>
+        <td mat-cell *matCellDef="let e"> {{e.title}} <br> <small class="text-secondary">{{e.subjectName}}</small> </td>
+      </ng-container>
+
+      <ng-container matColumnDef="type">
+        <th mat-header-cell *matHeaderCellDef> Type </th>
+        <td mat-cell *matCellDef="let e"> <span class="badge bg-info">{{e.examTypeName}}</span> </td>
+      </ng-container>
+
+      <ng-container matColumnDef="schedule">
+        <th mat-header-cell *matHeaderCellDef> Schedule </th>
+        <td mat-cell *matCellDef="let e"> {{e.startTime | date:'short'}} ({{e.durationMinutes}} mins) </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> Actions </th>
+        <td mat-cell *matCellDef="let e">
+          <button mat-icon-button class="text-success" (click)="openExamDialog(e)"><mat-icon>edit</mat-icon></button>
+          <button mat-icon-button class="text-danger" (click)="deleteExam(e.id)"><mat-icon>delete</mat-icon></button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="['title', 'type', 'schedule', 'actions']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['title', 'type', 'schedule', 'actions'];"></tr>
+    </table>
+  </mat-card>
+</div>
