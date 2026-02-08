@@ -1,0 +1,50 @@
+/* subject.scss */
+
+/* Search Field styling */
+.search-field {
+  width: 280px;
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+  }
+}
+
+/* Button consistency */
+.edit-action-btn {
+  background-color: #2e7d32 !important; /* Green */
+  color: white !important;
+}
+
+.delete-action-btn {
+  background-color: #d32f2f !important; /* Red */
+  color: white !important;
+}
+
+/* Badge consistency */
+.badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.bg-info { background-color: #0dcaf0 !important; color: #000 !important; }
+.bg-secondary { background-color: #475569 !important; color: #fff !important; }
+
+/* FIX: Dark Mode Paginator Font */
+.custom-paginator {
+  background: transparent !important;
+  color: white !important;
+  
+  ::ng-deep .mat-mdc-paginator-range-label,
+  ::ng-deep .mat-mdc-paginator-page-size-label,
+  ::ng-deep .mat-mdc-select-value {
+    color: white !important;
+  }
+  
+  ::ng-deep .mat-mdc-select-arrow {
+    color: white !important;
+  }
+}
+
+.element-row:hover {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}

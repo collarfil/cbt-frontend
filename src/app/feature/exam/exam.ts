@@ -14,6 +14,7 @@ import { ExamService } from '../../core/services/exam.services';
 import { ExamTypeService } from '../../core/services/exam-type.services';
 // Ensure SubjectService exists or mock it
 import { ExamDialog } from './exam-dialog';
+import { SubjectService } from '../../core/services/subject.services';
 
 @Component({
   selector: 'app-exams',
@@ -38,6 +39,7 @@ export class ExamPage implements OnInit {
   constructor(
     private examService: ExamService,
     private examTypeService: ExamTypeService,
+    private subjectService:SubjectService,
     private dialog: MatDialog
   ) {}
 
@@ -45,22 +47,26 @@ export class ExamPage implements OnInit {
     this.loadInitialData();
   }
 
-  loadInitialData() {
-    // Fetch everything needed for the table and dialogs
-    forkJoin({
-      exams: this.examService.getAll(),
-      types: this.examTypeService.getAll(),
-      // subjects: this.subjectService.getAll() // Add this when ready
-    }).subscribe({
-      next: (res) => {
-        this.dataSource.data = res.exams;
-        this.examTypes = res.types;
-        // this.subjects = res.subjects;
-        this.dataSource.paginator = this.paginator;
-        this.dataSource.sort = this.sort;
-      }
-    });
-  }
+ loadInitialData() {
+  forkJoin({
+    exams: this.examService.getAll(),
+    types: this.examTypeService.getAll(),
+    subjects: this.subjectService.getAll()
+  }).subscribe({
+    next: (res) => {
+      this.dataSource.data = res.exams;
+      this.examTypes = res.types;
+      this.subjects = res.subjects; // Ensure this is uncommented
+      
+      this.dataSource.paginator = this.paginator;
+      this.dataSource.sort = this.sort;
+    },
+    error: (err) => {
+      console.error('One of the APIs returned a 400 error:', err);
+      // If one fails, we still want the others to load? Use separate calls if needed.
+    }
+  });
+}
 
   openExamDialog(exam?: any) {
     const dialogRef = this.dialog.open(ExamDialog, {

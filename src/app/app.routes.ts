@@ -13,7 +13,7 @@ import {MessagePage} from './feature/message/message';
 import {NotificationPage} from './feature/notification/notification';
 import {SubjectPage} from './feature/subject/subject';
 import {ProctorlogPage} from './feature/proctorlog/proctorlog';
-
+import { HomePageComponent } from './feature/home/home';
 export const routes: Routes = [
   {
     
@@ -34,7 +34,7 @@ export const routes: Routes = [
       { path: 'notifications', component: NotificationPage },
       { path: 'subjects', component: SubjectPage },
       { path: 'proctor-logs', component: ProctorlogPage },
-
+      { path: 'home', component: HomePageComponent },
     ]
   }
 ];

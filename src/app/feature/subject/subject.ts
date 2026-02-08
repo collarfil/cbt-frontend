@@ -14,6 +14,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
+
 //import { Subject } from 'rxjs';
 
 
@@ -33,15 +34,19 @@ import { MatTooltipModule } from '@angular/material/tooltip';
   MatButtonModule,
   MatIconModule,    
   MatTooltipModule, 
-  MatButtonModule
+  MatButtonModule,
+  MatTableModule, 
+  MatSortModule
 ],
 
   templateUrl: './subject.html',
   styleUrls: ['./subject.scss']
 })
+// subject.ts
 export class SubjectPage implements OnInit {
-  displayedColumns: string[] = ['id', 'name', 'actions'];
-  // Change: Initialize the dataSource immediately
+  // ADD 'grade' HERE so it actually shows up in the table
+  displayedColumns: string[] = ['id', 'name', 'grade', 'actions']; 
+  
   dataSource = new MatTableDataSource<SubjectDto>([]);
   
   @ViewChild(MatPaginator) paginator!: MatPaginator;
@@ -67,47 +72,44 @@ export class SubjectPage implements OnInit {
     });
   }
 
-  // Use the Material built-in filter - it's much faster!
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
 
-  
-        // subject.ts snippet
-    openDialog(data?: SubjectDto) {
-      const dialogRef = this.dialog.open(SubjectDialog, { 
-        width: '500px',
-        data // This contains the subject if editing
-      });
+  openDialog(data?: SubjectDto) {
+    const dialogRef = this.dialog.open(SubjectDialog, { 
+      width: '500px',
+      data 
+    });
 
     dialogRef.afterClosed().subscribe(result => {
-  if (result) {
-    // Explicitly mapping to ensure names match C# exactly
-    const payload = {
-      id: data ? data.id : 0,
-      name: result.name,
-      gradeId: Number(result.gradeId), // Ensure this is a number, not a string
-      grade: null // Provide the key as null so the C# DTO is satisfied
-    };
+      if (result) {
+        const payload = {
+          id: data ? data.id : 0,
+          name: result.name,
+          gradeId: Number(result.gradeId)
+          // Removed 'grade: null' to keep the payload clean for C#
+        };
 
-    console.log('Sending this JSON:', JSON.stringify(payload));
-
-    this.subjectService.upsert(payload).subscribe({
-      next: () => this.loadSubjects(),
-      error: (err) => {
-        // Detailed error logging
-        if (err.status === 400 && err.error?.errors) {
-           console.error("Validation Errors:", err.error.errors);
-        }
-        console.error("Upsert failed", err);
+        this.subjectService.upsert(payload).subscribe({
+          next: () => this.loadSubjects(),
+          error: (err) => {
+            // Check if it's a "False Error" (Status 200 but parsing failed)
+            if (err.status === 200) {
+              this.loadSubjects();
+            } else {
+              console.error("Upsert failed", err);
+            }
+          }
+        });
       }
     });
   }
-});
-}
-  
-    deleteSubject(id: number) {
+
+  deleteSubject(id: number) {
+    if(confirm('Are you sure you want to delete this subject?')) {
       this.subjectService.delete(id).subscribe(() => this.loadSubjects());
     }
   }
+}

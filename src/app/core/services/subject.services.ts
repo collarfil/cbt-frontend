@@ -17,9 +17,20 @@ export class SubjectService {
   getAll(): Observable<any[]> { 
     return this.http.get<any[]>(this.baseUrl); 
   }
-  upsert(data: any): Observable<any> { 
-    return this.http.post(this.baseUrl, data); 
-  }
+  // upsert(data: any): Observable<any> { 
+  //   return this.http.post(this.baseUrl, data); 
+  // }
+  
+  // In subject.service.ts
+  upsert(payload: any): Observable<any> {
+  return this.http.post(this.baseUrl, payload, { responseType: 'text' });
+}
+
+//   upsert(data: any): Observable<any> {
+//   // Add { responseType: 'text' as 'json' } to stop the parsing error
+//   return this.http.post(this.baseUrl, data, { responseType: 'text' as 'json' });
+// }
+
   delete(id: number): Observable<any> { 
     return this.http.delete(`${this.baseUrl}/${id}`); 
   }

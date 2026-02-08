@@ -82,10 +82,10 @@ export class ExamResultPage implements OnInit {
         const payload: ExamResultDto = {
             id: data ? data.id : 0,
             name: result.name,
-            examId: result.examId,      // Added
-            studentId: result.studentId, // Added
+            examsessionId: result.examsessionId,      // Added
             score: result.score,         // Added
-            dateTaken: result.dateTaken  // Added
+            grademark: result.grademark, // Added
+            
         };
 
         this.examResultService.upsert(payload).subscribe({

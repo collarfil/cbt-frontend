@@ -5,10 +5,10 @@ import { Observable } from 'rxjs';
 export interface ExamResultDto {
   id: number;
   name:string;
-  examId: number;
-  studentId: number;
+  examsessionId: number;
   score: number;
-  dateTaken: string; // ISO Date string 
+  grademark: string;
+  
 }
 
 @Injectable({ providedIn: 'root' })

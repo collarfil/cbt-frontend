@@ -1,0 +1,22 @@
+<h2 mat-dialog-title class="dialog-title">
+  <mat-icon>assignment_turned_in</mat-icon>
+  <span>{{ data ? 'Edit Result' : 'Add New Result' }}</span> 
+</h2>
+
+<mat-dialog-content class="mat-typography">
+  <div class="dialog-form-container pt-2">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Result Name/Reference</mat-label>
+      <input matInput [(ngModel)]="name" placeholder="e.g., John Doe - Math Final">
+    </mat-form-field>
+    
+    <p class="text-muted small">Update the identification name for this result record.</p>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancel</button>
+  <button mat-flat-button color="primary" (click)="save()" [disabled]="!name">
+    {{ data ? 'Update' : 'Save' }} Result
+  </button>
+</mat-dialog-actions>

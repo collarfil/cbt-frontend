@@ -1,0 +1,66 @@
+<div class="page p-4">
+  <mat-card class="shadow">
+    <div class="d-flex justify-content-between align-items-center p-4">
+      <div>
+        <h2 class="m-0 fw-bold text-white">Exam Results</h2>
+        <small class="text-secondary">View and manage student performance records</small>
+      </div>
+      <button mat-flat-button color="primary" (click)="openDialog()" class="rounded-pill">
+        <mat-icon>add</mat-icon> Add Result
+      </button>
+    </div>
+
+    <div class="px-4 pb-2">
+      <mat-form-field appearance="outline" class="w-100 custom-filter">
+        <mat-label>Filter Results</mat-label>
+        <input matInput [(ngModel)]="searchTerm" (keyup)="applyFilter()" placeholder="Search student name...">
+        <mat-icon matSuffix>filter_list</mat-icon>
+      </mat-form-field>
+    </div>
+
+    <table mat-table [dataSource]="dataSource" matSort class="w-100 bg-transparent">
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-uppercase small fw-bold"> ID </th>
+        <td mat-cell *matCellDef="let r"> {{r.id}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="examName">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-uppercase small fw-bold"> Exam </th>
+        <td mat-cell *matCellDef="let r"> {{r.examName}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="studentName">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-uppercase small fw-bold"> Student </th>
+        <td mat-cell *matCellDef="let r"> 
+            <div class="fw-bold">{{r.studentName}}</div>
+            <small class="text-secondary">Ref: {{r.name}}</small>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="score">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-uppercase small fw-bold"> Score </th>
+        <td mat-cell *matCellDef="let r"> 
+          <span class="badge" [ngClass]="r.score >= 50 ? 'bg-success' : 'bg-danger'">{{r.score}}%</span> 
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="dateTaken">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-uppercase small fw-bold"> Date Taken </th>
+        <td mat-cell *matCellDef="let r"> {{r.dateTaken | date:'short'}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef class="text-uppercase small fw-bold text-center"> Actions </th>
+        <td mat-cell *matCellDef="let r" class="text-center">
+          <button mat-icon-button class="text-success" (click)="openDialog(r)"><mat-icon>edit</mat-icon></button>
+          <button mat-icon-button class="text-danger" (click)="deleteExamResult(r.id)"><mat-icon>delete</mat-icon></button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <mat-paginator [pageSizeOptions]="[5, 10, 20]" class="bg-transparent text-white"></mat-paginator>
+  </mat-card>
+</div>

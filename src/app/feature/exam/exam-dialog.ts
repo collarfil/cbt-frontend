@@ -51,13 +51,21 @@ export class ExamDialog {
   }
 
   save() {
-    // Validation check
-    if (!this.form.title || !this.form.examTypeId || !this.form.subjectId) {
-      alert('Please fill in all required fields');
-      return;
-    }
-    this.dialogRef.close(this.form);
+  if (!this.form.title || !this.form.examTypeId || !this.form.subjectId) {
+    alert('Please fill in all required fields');
+    return;
   }
+
+  // Ensure the date is in a format C# likes (ISO String)
+  const payload = {
+    ...this.form,
+    startTime: new Date(this.form.startTime).toISOString(),
+    examTypeId: Number(this.form.examTypeId), // Ensure these are numbers
+    subjectId: Number(this.form.subjectId)
+  };
+
+  //this.dialogRef.close(payload);
+}
 
   close() {
     this.dialogRef.close();

@@ -1,0 +1,76 @@
+<!-- landing-page.component.html -->
+<div class="landing-container">
+  <!-- Navigation Bar -->
+  <mat-toolbar class="navbar">
+    <div class="navbar-content">
+      <div class="logo">
+        <mat-icon class="logo-icon">school</mat-icon>
+        <span class="logo-text">CBT System</span>
+      </div>
+      
+      <div class="nav-links">
+        <a mat-button routerLink="/">Home</a>
+        <a mat-button routerLink="/features">Features</a>
+        <a mat-button routerLink="/about">About</a>
+        <a mat-button routerLink="/contact">Contact</a>
+      </div>
+      
+      <div class="auth-buttons">
+        <button mat-button routerLink="/login" class="login-btn">
+          <mat-icon>login</mat-icon>
+          Login
+        </button>
+        <button mat-raised-button color="primary" routerLink="/register" class="register-btn">
+          <mat-icon>person_add</mat-icon>
+          Register
+        </button>
+      </div>
+    </div>
+  </mat-toolbar>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Computer Based Testing Platform</h1>
+      <p class="hero-subtitle">
+        A modern, secure, and scalable platform for conducting online examinations
+        with real-time monitoring and instant results.
+      </p>
+      <div class="hero-actions">
+        <button mat-raised-button color="primary" routerLink="/register" class="cta-button">
+          Get Started Free
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+        <button mat-stroked-button routerLink="/demo" class="demo-button">
+          <mat-icon>play_circle</mat-icon>
+          View Demo
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="container">
+      <h2 class="section-title">Powerful Features</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <mat-icon class="feature-icon">security</mat-icon>
+          <h3>Secure Testing</h3>
+          <p>Advanced anti-cheating measures and secure exam environment.</p>
+        </div>
+        <div class="feature-card">
+          <mat-icon class="feature-icon">speed</mat-icon>
+          <h3>Instant Results</h3>
+          <p>Automated grading with immediate result generation.</p>
+        </div>
+        <div class="feature-card">
+          <mat-icon class="feature-icon">analytics</mat-icon>
+          <h3>Detailed Analytics</h3>
+          <p>Comprehensive performance reports and insights.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
